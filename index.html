@@ -145,7 +145,7 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}
       <div><h2>Catálogo</h2><p>Toca cualquier foto para cotizar algo parecido. Cada pieza se prepara sobre pedido, a tu medida.</p></div>
     </div>
     <div class="chips" role="group" aria-label="Filtrar catálogo" id="chips"></div>
-    <p class="count" id="count" aria-live="polite"></p>
+    <p class="count" id="count" aria-live="polite">Cargando productos…</p>
     <div class="grid" id="grid"></div>
   </div>
 </section>
@@ -294,30 +294,11 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}
 <script>
 {
 const WA='525584490535';
-const imgs=n=>{const big={'tartas-fruta':1440,'mesa-seis-pasteles':1440,'galletas-gatito-sofia':1440,'galletas-nube-recuerdo':1440,'galletas-caritas':941}[n]||1086;
- return {src:`img/${n}-960.webp`,set:`img/${n}-480.webp 480w, img/${n}-960.webp 960w, img/${n}-${big}.webp ${big}w`,big:`img/${n}-${big}.webp`}};
+const heroSet=n=>({src:`img/${n}-960.webp`,set:`img/${n}-480.webp 480w, img/${n}-960.webp 960w, img/${n}-1440.webp 1440w`});
+const imgs=p=>({src:p.img.m,set:`${p.img.s} 480w, ${p.img.m} 960w, ${p.img.l} ${p.img.lw}w`,big:p.img.l});
 const CATS=[['todo','Todo'],['pers','Pasteles personalizados'],['tartas','Tartas'],['galletas','Galletas decoradas'],['cupcakes','Cupcakes'],['minis','Minipasteles'],['pan','Pan']];
 const CN=Object.fromEntries(CATS);
-const P=[
-['pastel-princesa',1086,1448,['pers'],'Pastel de princesa con corona','Fondant rosa, corona modelada y flores de azúcar.','cumple'],
-['pastel-arturo-8',1086,1448,['pers'],'Pastel de dos pisos con nombre y número','Letras de colores, estrellas y número hechos a mano.','cumple'],
-['pastel-rosa-letras',1086,1448,['pers'],'Pastel rosa con mensaje en betún','Letra manuscrita y bordes rizados en dos tonos de rosa.','cumple'],
-['pastel-rosa-rosetones',1086,1448,['pers'],'Pastel con rosetones rosas','Borde de betún en tres tonos con perlas doradas.',''],
-['pastel-hielera',1086,1448,['pers'],'Pastel temático de hielera','Diseño de cubeta con hielos y rodajas de limón.','cumple'],
-['pastel-primera-comunion',1086,1448,['pers'],'Pastel de primera comunión','Cruz de betún, rosas azules, uvas y nombre.','comunion'],
-['mesa-seis-pasteles',1448,1086,['pers'],'Seis pasteles en pedestales','Betún blanco con rosas azules y nombre del festejado.','mesa'],
-['pastel-frutas-minis',1086,1448,['pers','minis'],'Pastel de frutas con chocolate blanco','Fresas, uvas y zarzamora sobre abanicos de chocolate.','mesa'],
-['pastel-chocolate-frutas',1086,1448,['pers'],'Pastel con rizos de chocolate y fruta','Betún blanco, chorreado dorado y fruta fresca.',''],
-['pastel-capuchino',1086,1448,['pers'],'Pastel de gotas espolvoreadas','Gotas de crema, chispas de chocolate y cereza.',''],
-['tartas-fruta',1448,1086,['tartas'],'Tartas rectangulares de fruta','Fruta en hileras o frutos rojos sobre crema.','mesa'],
-['galletas-gatito-sofia',1448,1086,['galletas'],'Galletas de gatito con nombre','Personalizadas con el nombre del festejado.','cumple'],
-['galletas-caritas',941,1672,['galletas'],'Galletas de caritas, cupcakes y arcoíris','Glaseado de colores con chispas.','cumple'],
-['galletas-abejas',1086,1448,['galletas'],'Galletas de abejas, conejo y nube','Set temático decorado a mano.','mesa'],
-['galletas-nube-recuerdo',1448,1086,['galletas'],'Galletas de nube para recuerdo','Empacadas una por una con moño.','mesa'],
-['cupcakes-flores',1086,1448,['cupcakes'],'Cupcakes con flores de azúcar','Betún blanco y capacillo calado.','mesa'],
-['minipasteles-chocolate',1086,1448,['minis'],'Minipasteles de chocolate con fresa','Betún de chocolate y una fresa entera.','mesa']
-].map(([id,w,h,c,n,d,o])=>({id,w,h,c,n,d,o}));
-const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+let P=[],byId={};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -326,7 +307,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const hf=[...document.querySelectorAll('#heroFrame img')];
 document.querySelectorAll('.picks button').forEach(b=>b.addEventListener('click',()=>{
   const i=+b.dataset.i,im=hf[i];
-  if(im.dataset.src){const s=imgs(im.dataset.src);im.srcset=s.set;im.sizes='(max-width: 820px) 92vw, 58vw';im.src=s.src;delete im.dataset.src}
+  if(im.dataset.src){const s=heroSet(im.dataset.src);im.srcset=s.set;im.sizes='(max-width: 820px) 92vw, 58vw';im.src=s.src;delete im.dataset.src}
   hf.forEach((x,j)=>x.classList.toggle('on',j===i));
   document.querySelectorAll('.picks button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 }));
@@ -334,16 +315,18 @@ document.querySelectorAll('.picks button').forEach(b=>b.addEventListener('click'
 /* Catálogo */
 let cat='todo';
 $('#chips').innerHTML=CATS.map(([k,l])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${k==='todo'}">${l}</button>`).join('');
-$('#grid').innerHTML=P.map(p=>{const s=imgs(p.id);return `<article class="item" data-c="${p.c.join(' ')}">
- <button class="ph tilt" type="button" data-prod="${p.id}" aria-label="Cotizar: ${esc(p.n)}"><img src="${s.src}" srcset="${s.set}" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 380px" width="${p.w}" height="${p.h}" alt="${esc(p.n)}" loading="lazy" decoding="async"><span aria-hidden="true">Cotizar este</span></button>
- <h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>${p.c.map(c=>`<span class="tag">${CN[c]}</span>`).join(' ')}</article>`}).join('')+
- `<article class="item" data-c="pan"><div class="pan"><img src="img/logo-marca-480.webp" width="480" height="370" alt="" loading="lazy"><h3>Pan</h3><p>¿Necesitas pan para tu evento, tu negocio o tu mesa? Dinos qué tipo buscas y cuántas piezas, y te enviamos la cotización.</p><button class="btn pri" type="button" data-pan>Cotizar pan</button></div></article>`;
-const items=[...document.querySelectorAll('.item')];
+const PAN=`<article class="item" data-c="pan"><div class="pan"><img src="img/logo-marca-480.webp" width="480" height="370" alt="" loading="lazy"><h3>Pan</h3><p>¿Necesitas pan para tu evento, tu negocio o tu mesa? Dinos qué tipo buscas y cuántas piezas, y te enviamos la cotización.</p><button class="btn pri" type="button" data-pan>Cotizar pan</button></div></article>`;
+let items=[];
+function drawCat(){
+  $('#grid').innerHTML=P.filter(p=>p.cats.length).map(p=>{const s=imgs(p);return `<article class="item" data-c="${esc(p.cats.join(' '))}">
+ <button class="ph tilt" type="button" data-prod="${esc(p.id)}" aria-label="Cotizar: ${esc(p.nombre)}"><img src="${esc(s.src)}" srcset="${esc(s.set)}" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 380px" width="${+p.w}" height="${+p.h}" alt="${esc(p.nombre)}" loading="lazy" decoding="async"><span aria-hidden="true">Cotizar este</span></button>
+ <h3>${esc(p.nombre)}</h3>${p.desc?`<p>${esc(p.desc)}</p>`:''}${p.cats.map(c=>`<span class="tag">${esc(CN[c]||'')}</span>`).join(' ')}</article>`}).join('')+PAN;
+  items=[...document.querySelectorAll('#grid .item')];applyCat();observar(items);
+}
 const applyCat=()=>{let n=0;items.forEach(it=>{const ok=cat==='todo'||it.dataset.c.split(' ').includes(cat);it.hidden=!ok;if(ok&&it.dataset.c!=='pan')n++});
   document.querySelectorAll('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));
   $('#count').textContent=cat==='pan'?'El pan se cotiza sobre pedido.':`${n} ${n===1?'producto':'productos'}${cat==='todo'?' y pan sobre pedido':''}`};
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){cat=b.dataset.c;applyCat()}});
-applyCat();
 
 /* Inclinación 3D */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
@@ -357,22 +340,23 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
 /* Galería */
 const G=[['cumple','Cumpleaños'],['comunion','Primera comunión'],['mesa','Mesas de postres']];
 let gk='cumple',gl=[];
-$('#tabs').innerHTML=G.map(([k,l])=>`<button class="chip" type="button" data-g="${k}" aria-pressed="${k===gk}">${l}</button>`).join('');
-const drawG=()=>{gl=P.filter(p=>p.o===gk);
-  $('#strip').innerHTML=gl.map((p,i)=>{const s=imgs(p.id);return `<button type="button" data-i="${i}" style="aspect-ratio:${p.w}/${p.h}" aria-label="Ver en grande: ${esc(p.n)}"><img src="${s.src}" srcset="${s.set}" sizes="(max-width: 600px) 84vw, 520px" width="${p.w}" height="${p.h}" alt="${esc(p.n)}" loading="lazy" decoding="async"></button>`}).join('');
-  $('#strip').scrollLeft=0;document.querySelectorAll('#tabs .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===gk))};
+const drawG=()=>{const hay=G.filter(([k])=>P.some(p=>p.cel===k));
+  if(!hay.some(([k])=>k===gk))gk=hay[0]?.[0]||gk;
+  $('#tabs').innerHTML=hay.map(([k,l])=>`<button class="chip" type="button" data-g="${k}" aria-pressed="${k===gk}">${l}</button>`).join('');
+  gl=P.filter(p=>p.cel===gk);
+  $('#strip').innerHTML=gl.length?gl.map((p,i)=>{const s=imgs(p);return `<button type="button" data-i="${i}" style="aspect-ratio:${+p.w}/${+p.h}" aria-label="Ver en grande: ${esc(p.nombre)}"><img src="${esc(s.src)}" srcset="${esc(s.set)}" sizes="(max-width: 600px) 84vw, 520px" width="${+p.w}" height="${+p.h}" alt="${esc(p.nombre)}" loading="lazy" decoding="async"></button>`}).join(''):'<p class="count">Pronto agregaremos fotos de nuestras celebraciones.</p>';
+  $('#strip').scrollLeft=0};
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){gk=b.dataset.g;drawG()}});
 const gStep=d=>{const s=$('#strip');s.scrollBy({left:d*s.clientWidth*.8,behavior:RM.matches?'auto':'smooth'})};
 $('#gPrev').onclick=()=>gStep(-1);$('#gNext').onclick=()=>gStep(1);
 $('#strip').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();gStep(1)}if(e.key==='ArrowLeft'){e.preventDefault();gStep(-1)}});
 $('#strip').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(+b.dataset.i,b)});
-drawG();
 
 /* Visor */
 const lb=$('#lb'),li=$('#lbImg');let lbi=0,lbFrom=null;
-const showLb=()=>{const p=gl[lbi],s=imgs(p.id);li.style.opacity=0;
-  const n=new Image();n.onload=n.onerror=()=>{li.src=s.big;li.alt=p.n;li.style.opacity=1};n.src=s.big;
-  $('#lbCap').textContent=p.n;$('#lbN').textContent=`${lbi+1} de ${gl.length}`;
+const showLb=()=>{const p=gl[lbi],s=imgs(p);li.style.opacity=0;
+  const n=new Image();n.onload=n.onerror=()=>{li.src=s.big;li.alt=p.nombre;li.style.opacity=1};n.src=s.big;
+  $('#lbCap').textContent=p.nombre;$('#lbN').textContent=`${lbi+1} de ${gl.length}`;
   $('#lbP').hidden=$('#lbNx').hidden=gl.length<2};
 function openLb(i,from){lbi=i;lbFrom=from;lb.hidden=false;lb.classList.add('open');document.body.style.overflow='hidden';showLb();$('#lbX').focus();fab()}
 const closeLb=()=>{lb.classList.remove('open');lb.hidden=true;document.body.style.overflow='';lbFrom?.focus();fab()};
@@ -397,7 +381,7 @@ const bubble=(cls,txt)=>{const d=document.createElement('div');d.className='msg 
 function render(){
   log.innerHTML='';dock.innerHTML='';
   bubble('b','¡Hola! Te ayudo a armar tu solicitud en pocos pasos.');
-  if(S.prod&&S.prod!=='pan'){const p=byId[S.prod],d=bubble('b ref','');d.innerHTML=`<img src="img/${p.id}-480.webp" alt="" width="56"><span></span>`;d.querySelector('span').textContent=`Empezamos con este producto: ${p.n}.`}
+  if(S.prod&&S.prod!=='pan'){const p=byId[S.prod],d=bubble('b ref','');d.innerHTML='<img alt="" width="56"><span></span>';d.querySelector('img').src=p.img.s;d.querySelector('span').textContent=`Empezamos con este producto: ${p.nombre}.`}
   bubble('b','¿Qué te gustaría cotizar?');
   if(!S.tipo){dock.innerHTML='<div class="opts"><button class="opt big" type="button" data-t="pastel">Pastel</button><button class="opt big" type="button" data-t="pan">Pan</button></div>';
     dock.onclick=e=>{const b=e.target.closest('[data-t]');if(b){S.tipo=b.dataset.t;if(S.tipo==='pan'&&S.prod!=='pan')S.prod=null;S.i=0;render()}};focusDock();return}
@@ -422,14 +406,14 @@ function render(){
 }
 function back(){if(S.i>0)S.i--;else{S.tipo=null}render()}
 function msg(){const st=STEPS[S.tipo],L=[`Hola, Sueños de Horno. Me gustaría cotizar ${S.tipo==='pan'?'pan':'un pastel'}.`,''];
-  if(S.prod&&S.prod!=='pan')L.push(`${LBL.producto}: ${byId[S.prod].n} (visto en su página)`);
+  if(S.prod&&S.prod!=='pan')L.push(`${LBL.producto}: ${byId[S.prod].nombre} (visto en su página)`);
   st.forEach(([k])=>L.push(`${k==='fecha'?(S.tipo==='pan'?'Fecha requerida':'Fecha del evento'):LBL[k]}: ${show(k,S.a[k])||NS}`));
   if(S.notas.trim())L.push(`${LBL.notas}: ${S.notas.trim()}`);
   L.push('','Quedo atento(a) a precio y disponibilidad. ¡Gracias!');return L.join('\n')}
 function summary(){
   bubble('b','¡Listo! Revisa tu solicitud. Puedes corregir cualquier dato aquí mismo antes de enviarla.');
   const st=STEPS[S.tipo],box=document.createElement('form');box.className='sum';box.noValidate=true;
-  box.innerHTML=(S.prod&&S.prod!=='pan'?`<p class="note">${esc(LBL.producto)}: <strong>${esc(byId[S.prod].n)}</strong></p>`:'')+
+  box.innerHTML=(S.prod&&S.prod!=='pan'?`<p class="note">${esc(LBL.producto)}: <strong>${esc(byId[S.prod].nombre)}</strong></p>`:'')+
    st.map(([k,,type])=>`<label>${LBL[k]}<input class="in" data-k="${k}" ${type==='date'?`type="date" min="${today()}"`:'type="text" maxlength="140"'} value="${esc(type==='date'?S.a[k]:S.a[k]||'')}"></label>`).join('')+
    `<label>${LBL.notas} (opcional)<textarea class="in" data-k="notas" maxlength="400" placeholder="Algo más que debamos saber"></textarea></label>`+
    `<p class="note">¿Tienes una imagen de referencia? Adjúntala en el chat de WhatsApp después de enviar el mensaje.</p>`;
@@ -469,12 +453,20 @@ fo.observe($('#contacto'));fo.observe($('.foot'));
 $('#copyMail').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('Panaderiacoronas@gmail.com');b.textContent='Copiado'}catch{b.textContent='Selecciónalo arriba'}setTimeout(()=>b.textContent='Copiar',2200)};
 
 /* Aparición discreta al hacer scroll en celular */
-if(matchMedia('(max-width:820px)').matches&&!RM.matches&&'IntersectionObserver' in window){
-  document.documentElement.classList.add('rv-on');
-  document.querySelectorAll('.item,.strip,.contact .rv,.head').forEach(x=>x.classList.add('rv'));
-  const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('shown');ro.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.rv').forEach(x=>ro.observe(x));
+const revela=matchMedia('(max-width:820px)').matches&&!RM.matches&&'IntersectionObserver' in window;
+const ro=revela?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('shown');ro.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+function observar(list){if(!ro)return;list.forEach(x=>{x.classList.add('rv');ro.observe(x)})}
+if(ro){document.documentElement.classList.add('rv-on');observar(document.querySelectorAll('.strip,.contact .rv,.head'))}
+
+/* Catálogo y galería: se leen del panel de administración */
+async function cargar(){
+  let d=null;
+  try{const r=await fetch('/api/catalogo');if(r.ok)d=await r.json()}catch{}
+  if(!d||!Array.isArray(d.items)){try{d=await (await fetch('data/catalogo-inicial.json')).json()}catch{d={items:[]}}}
+  P=d.items.filter(p=>p&&p.img&&p.nombre);byId=Object.fromEntries(P.map(p=>[p.id,p]));
+  drawCat();drawG();
 }
+cargar();
 }
 </script>
 </body>

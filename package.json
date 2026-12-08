@@ -1,0 +1,13 @@
+{
+  "name": "suenos-de-horno",
+  "private": true,
+  "type": "module",
+  "description": "Sitio de Sueños de Horno con panel para administrar fotos",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
