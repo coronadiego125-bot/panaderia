@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sueños de Horno</title>
+<meta name="description" content="Sueños de Horno, panadería y repostería. Pasteles personalizados, tartas de fruta, galletas decoradas, cupcakes, minipasteles y pan. Cotiza tu pedido por WhatsApp.">
+<meta name="theme-color" content="#c3245c">
+<meta property="og:title" content="Sueños de Horno · Panadería y repostería">
+<meta property="og:description" content="Pasteles personalizados, tartas, galletas decoradas, cupcakes, minipasteles y pan. Cotiza tu pedido por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/tartas-fruta-960.webp" imagesrcset="img/tartas-fruta-480.webp 480w, img/tartas-fruta-960.webp 960w, img/tartas-fruta-1440.webp 1440w" imagesizes="(max-width: 820px) 92vw, 58vw">
+<style>
+/* VOICE: festiva y cálida, como la vitrina de una pastelería de barrio con ojo editorial.
+   IDEA: la página se comporta como una caja de pastelería abierta: fotos que se levantan del papel.
+   PICTURE: las fotos de la panadería, enteras, con sombra de mesa y una leve inclinación al cursor.
+   COLOUR and TYPE: marfil de fondo, cacao para texto, frambuesa de acento, lavanda de apoyo; Shrikhand + Outfit.
+   LAYOUT: portada asimétrica con foto grande desplazada a la derecha; catálogo en mosaico; galería en carrusel. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf4ea,#1f1410);--ink:light-dark(#3a221b,#f6ebe1);--soft:light-dark(#6f5148,#cdb8ab);
+--rasp:light-dark(#c3245c,#f2729f);--on-rasp:light-dark(#fff,#2a0d18);--lav:light-dark(#cbb9ef,#54447c);
+--lav-s:light-dark(#efe8fb,#2b2138);--blush:light-dark(#f8dfe5,#3a1e26);--card:light-dark(#fffaf3,#2a1c17);
+--line:light-dark(#e9dccd,#47342b);--sh:light-dark(rgba(74,38,24,.18),rgba(0,0,0,.5))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:22px}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+.band{padding:clamp(44px,6vw,96px) max(5vw,18px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--rasp);font:600 16px/1 Outfit,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn.pri{background:var(--rasp);color:var(--on-rasp)}.btn.sec{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}.btn.sec:hover{background:var(--blush)}
+:focus-visible{outline:3px solid var(--rasp);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rv-on .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv-on .rv.shown{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,18px);max-width:calc(1240px + 10vw)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:52px;height:40px;object-fit:contain;background:#feefdc;border-radius:12px;padding:3px}
+.brand b{font:400 21px/1 Shrikhand,serif;color:var(--ink)}
+.nav{display:flex;gap:4px}.nav a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:500}
+.nav a:hover{background:var(--lav-s)}
+.top .btn{min-height:44px;padding:0 18px;gap:0}
+@media(max-width:760px){.top .wrap{flex-wrap:wrap;gap:8px 12px}.top .lg{display:none}.brand img{width:44px;height:34px}.nav{order:3;width:100%;overflow-x:auto;margin:0 -6px}.nav a{flex:none;padding:8px 12px;font-size:15px}.brand b{font-size:18px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/logo-marca-160.webp" width="160" height="123" alt=""><b>Sueños de Horno</b></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#catalogo">Catálogo</a><a href="#celebraciones">Celebraciones</a><a href="#contacto">Contacto</a>
+    </nav>
+    <button class="btn pri" type="button" data-quote>Cotiza<span class="lg">&nbsp;tu pedido</span></button>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow-x:clip;padding-top:clamp(28px,4vw,64px);padding-bottom:clamp(48px,6vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero-copy{padding-block:24px}
+.hero h1{font-size:clamp(40px,5.6vw,68px);line-height:1.02;margin-bottom:22px}
+.hero p{font-size:19px;color:var(--soft);max-width:34ch;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;isolation:isolate;perspective:1200px;padding:6% 0 12% 8%}
+.stage::before{content:"";position:absolute;inset:0 -12vw 18% 22%;background:var(--lav-s);border-radius:48px 0 0 48px;z-index:-1}
+.frame{position:relative;aspect-ratio:1448/1086;border-radius:28px;overflow:hidden;background:var(--card);
+ box-shadow:0 2px 3px var(--sh),0 18px 30px -10px var(--sh),0 48px 80px -30px var(--sh);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.frame img.on{opacity:1}
+.mini{position:absolute;left:0;bottom:0;width:30%;aspect-ratio:1086/1448;border-radius:20px;overflow:hidden;border:6px solid var(--bg);
+ box-shadow:0 14px 30px -8px var(--sh),0 30px 60px -24px var(--sh);transform:rotate(-5deg)}
+.mini img{width:100%;height:100%;object-fit:cover}
+.picks{position:absolute;right:4%;bottom:2%;display:flex;gap:8px;background:var(--card);padding:8px;border-radius:999px;box-shadow:0 8px 24px -8px var(--sh)}
+.picks button{width:48px;height:48px;border-radius:50%;border:3px solid transparent;padding:0;overflow:hidden;cursor:pointer;background:none}
+.picks button[aria-pressed=true]{border-color:var(--rasp)}.picks img{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero-copy{order:1;padding:0}.stage{order:2;padding:0 0 18% 10%}.stage::before{inset:12% -6vw 24% 30%}.hero p{max-width:none}}
+@media(max-width:480px){.cta .btn{flex:1 1 100%}.picks button{width:44px;height:44px}}
+</style>
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Tu próxima celebración empieza en el horno</h1>
+      <p>Pasteles personalizados, tartas de fruta, galletas decoradas, cupcakes, minipasteles y pan. Cuéntanos tu idea y te confirmamos precio y disponibilidad por WhatsApp.</p>
+      <div class="cta">
+        <button class="btn pri" type="button" data-quote>Cotiza tu pedido</button>
+        <a class="btn sec" href="#catalogo">Explora los productos</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="frame tilt" id="heroFrame">
+        <img class="on" src="img/tartas-fruta-960.webp" srcset="img/tartas-fruta-480.webp 480w, img/tartas-fruta-960.webp 960w, img/tartas-fruta-1440.webp 1440w" sizes="(max-width: 820px) 92vw, 58vw" width="1448" height="1086" alt="Dos tartas rectangulares: una con hileras de mandarina, uva y fresa, otra con fresas y frutos rojos" fetchpriority="high">
+        <img data-src="mesa-seis-pasteles" width="1448" height="1086" alt="Seis pasteles blancos con rosas azules sobre pedestales dorados" decoding="async">
+        <img data-src="galletas-gatito-sofia" width="1448" height="1086" alt="Galletas decoradas de gatito en cono de helado con el nombre Sofía" decoding="async">
+      </div>
+      <div class="mini"><img src="img/minipasteles-chocolate-480.webp" width="480" height="640" alt="Minipasteles de chocolate con fresa" decoding="async"></div>
+      <div class="picks" role="group" aria-label="Cambiar foto de portada">
+        <button type="button" aria-pressed="true" data-i="0"><img src="img/tartas-fruta-480.webp" alt="Tartas de fruta" width="48" height="36"></button>
+        <button type="button" aria-pressed="false" data-i="1"><img src="img/mesa-seis-pasteles-480.webp" alt="Mesa de seis pasteles" width="48" height="36" loading="lazy"></button>
+        <button type="button" aria-pressed="false" data-i="2"><img src="img/galletas-gatito-sofia-480.webp" alt="Galletas de gatito" width="48" height="36" loading="lazy"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cat{background:var(--card);border-block:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:28px}
+.head p{margin:8px 0 0;color:var(--soft);max-width:56ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Outfit,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--lav)}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-size:14px;color:var(--soft);margin:0 0 22px}
+.grid{columns:3 280px;column-gap:24px}
+.item{break-inside:avoid;margin:0 0 28px;perspective:1000px}
+.item[hidden]{display:none}
+.ph{position:relative;display:block;width:100%;padding:0;border:0;background:var(--bg);border-radius:22px;overflow:hidden;cursor:pointer;
+ box-shadow:0 1px 2px var(--sh),0 14px 26px -12px var(--sh),0 34px 60px -34px var(--sh);transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.ph img{width:100%;height:auto}
+.ph span{position:absolute;left:12px;bottom:12px;background:var(--rasp);color:var(--on-rasp);font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.3s}
+.ph:hover span,.ph:focus-visible span{opacity:1;transform:none}
+@media(hover:none){.ph span{opacity:1;transform:none}}
+.item h3{margin:16px 4px 4px;font-family:Outfit,sans-serif;font-weight:600;font-size:19px;line-height:1.3}
+.item p{margin:0 4px;color:var(--soft);font-size:15.5px}
+.tag{display:inline-block;margin:10px 4px 0;font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--lav-s)}
+.pan{background:var(--blush);border-radius:22px;padding:26px 24px 24px;text-align:left}
+.pan img{width:150px;background:#feefdc;border-radius:18px;padding:8px;margin-bottom:16px}
+.pan h3{font-family:Shrikhand,serif;font-weight:400;font-size:28px;margin:0 0 8px}
+.pan p{margin:0 0 18px;color:var(--ink)}
+</style>
+<section class="band cat" id="catalogo">
+  <div class="wrap">
+    <div class="head rv">
+      <div><h2>Catálogo</h2><p>Toca cualquier foto para cotizar algo parecido. Cada pieza se prepara sobre pedido, a tu medida.</p></div>
+    </div>
+    <div class="chips" role="group" aria-label="Filtrar catálogo" id="chips"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.gal .tabs{display:flex;flex-wrap:wrap;gap:8px}
+.strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 4px 34px;scrollbar-width:thin}
+.strip button{flex:none;scroll-snap-align:start;padding:0;border:0;background:var(--card);border-radius:24px;overflow:hidden;cursor:zoom-in;height:clamp(300px,52vh,520px);
+ box-shadow:0 1px 2px var(--sh),0 16px 30px -14px var(--sh)}
+.strip img{height:100%;width:auto;max-width:none}
+.navs{display:flex;gap:10px}
+.round{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.round:hover{background:var(--lav-s)}
+@media(max-width:600px){.strip button{height:min(62vh,440px);max-width:84vw}.strip img{width:100%;height:100%;object-fit:contain}}
+</style>
+<section class="band gal" id="celebraciones">
+  <div class="wrap">
+    <div class="head rv">
+      <div><h2>Celebraciones</h2><p>Cumpleaños, primeras comuniones y mesas de postres que ya salieron de nuestro horno. Toca una foto para verla en grande.</p></div>
+      <div class="navs"><button class="round" type="button" id="gPrev" aria-label="Fotos anteriores">‹</button><button class="round" type="button" id="gNext" aria-label="Fotos siguientes">›</button></div>
+    </div>
+    <div class="tabs" role="group" aria-label="Tipo de celebración" id="tabs"></div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Galería de celebraciones"></div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--rasp);color:var(--on-rasp)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{font-size:clamp(34px,5vw,56px)}
+.contact p{font-size:19px;max-width:44ch}
+.ways{display:grid;gap:14px}
+.way{display:flex;align-items:center;gap:16px;background:var(--bg);color:var(--ink);border-radius:22px;padding:18px 20px;text-decoration:none;box-shadow:0 16px 34px -18px rgba(0,0,0,.45)}
+.way small{display:block;color:var(--soft);font-size:14px}.way strong{font-size:19px;overflow-wrap:anywhere}
+.ico{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--lav-s)}
+.copy{margin-left:auto;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:500 14px Outfit,sans-serif;cursor:pointer}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+@media(max-width:420px){.way{flex-wrap:wrap}.copy{margin-left:64px}}
+</style>
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Hablemos de tu pedido</h2>
+      <p>Escríbenos por WhatsApp o por correo. Te confirmamos precio y disponibilidad para la fecha de tu evento.</p>
+      <button class="btn" type="button" data-quote style="background:var(--bg);color:var(--ink);border-color:var(--bg)">Cotiza tu pedido</button>
+    </div>
+    <div class="ways rv">
+      <a class="way" href="https://wa.me/525584490535" target="_blank" rel="noopener">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25a85a" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg></span>
+        <span><small>WhatsApp</small><strong>55 8449 0535</strong></span>
+      </a>
+      <div class="way">
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span><small>Correo</small><strong><a href="mailto:Panaderiacoronas@gmail.com">Panaderiacoronas@gmail.com</a></strong></span>
+        <button class="copy" type="button" id="copyMail">Copiar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{padding:40px max(5vw,18px) 110px;text-align:center;color:var(--soft);font-size:15px}
+.foot img{width:180px;margin:0 auto 14px;border-radius:24px}
+</style>
+<footer class="foot">
+  <img src="img/logo-480.webp" width="480" height="480" alt="Sueños de Horno, panadería y repostería, desde 2014" loading="lazy">
+  <p>Panadería y repostería desde 2014 · <a href="https://wa.me/525584490535" target="_blank" rel="noopener">WhatsApp 55 8449 0535</a> · <a href="mailto:Panaderiacoronas@gmail.com">Panaderiacoronas@gmail.com</a></p>
+</footer>
+
+<style>
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:60px;height:60px;border-radius:50%;background:#25a85a;display:grid;place-items:center;
+ box-shadow:0 10px 24px -6px rgba(0,0,0,.4);transition:transform .3s,opacity .3s}
+.fab.off{opacity:0;transform:scale(.6) translateY(20px);pointer-events:none}
+@media(max-width:600px){.fab{width:54px;height:54px}}
+</style>
+<a class="fab" id="fab" href="https://wa.me/525584490535" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Sueños de Horno">
+  <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+</a>
+
+<style>
+.lb{position:fixed;inset:0;z-index:60;background:rgba(22,10,6,.97);display:none;grid-template-rows:auto minmax(0,1fr) auto;color:#fff}
+.lb.open{display:grid}
+.lb-top,.lb-bot{display:flex;align-items:center;gap:12px;padding:12px max(16px,3vw)}
+.lb-top{justify-content:space-between}.lb-bot{justify-content:center;flex-wrap:wrap}
+.lb figure{margin:0;position:relative;display:grid;place-items:center;padding:0 64px;touch-action:pan-y}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:14px;transition:opacity .35s ease}
+.lb .round{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3);position:absolute;top:50%;translate:0 -50%}
+.lb .lp{left:max(8px,1vw)}.lb .ln{right:max(8px,1vw)}
+.lb-cap{margin:0;font-size:16px;text-align:center}
+@media(max-width:600px){.lb figure{padding:0 8px}.lb .round{top:auto;bottom:12px;translate:none;background:rgba(22,10,6,.7)}.lb .lp{left:16px}.lb .ln{right:16px}}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <div class="lb-top"><span id="lbN"></span><button class="round" type="button" id="lbX" aria-label="Cerrar" style="position:static;translate:none">×</button></div>
+  <figure>
+    <button class="round lp" type="button" id="lbP" aria-label="Foto anterior">‹</button>
+    <img id="lbImg" alt="">
+    <button class="round ln" type="button" id="lbNx" aria-label="Foto siguiente">›</button>
+  </figure>
+  <div class="lb-bot"><p class="lb-cap" id="lbCap"></p><button class="btn pri" type="button" id="lbQ">Cotizar algo parecido</button></div>
+</div>
+
+<style>
+.bot{position:fixed;z-index:70;right:max(16px,2vw);bottom:max(16px,2vw);width:min(440px,calc(100vw - 32px));height:min(720px,calc(100dvh - 32px));
+ background:var(--card);border-radius:28px;box-shadow:0 30px 80px -20px rgba(40,15,8,.55),0 0 0 1px var(--line);display:none;flex-direction:column;overflow:hidden}
+.bot.open{display:flex;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.bot-h{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--lav-s);border-bottom:1px solid var(--line)}
+.bot-h img{width:44px;height:34px;object-fit:contain;background:#feefdc;border-radius:10px;padding:2px}
+.bot-h div{margin-right:auto}.bot-h b{display:block;font-size:16px}.bot-h small{color:var(--soft);font-size:13px}
+.bot-h .round{width:44px;height:44px;font-size:20px}
+.log{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.msg{max-width:86%;padding:11px 15px;border-radius:20px;font-size:16px;line-height:1.45;animation:pop .3s ease}
+.msg.b{background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.u{background:var(--rasp);color:var(--on-rasp);border-bottom-right-radius:6px;align-self:flex-end}
+.msg.ref{display:flex;gap:10px;align-items:center}.msg.ref img{width:56px;border-radius:10px}
+.dock{border-top:1px solid var(--line);padding:12px 14px max(14px,env(safe-area-inset-bottom));display:grid;gap:10px;background:var(--card)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--rasp);background:var(--bg);color:var(--ink);font:500 15.5px Outfit,sans-serif;cursor:pointer}
+.opt.big{flex:1;min-height:56px;font-size:18px;font-weight:600}
+.opt:hover{background:var(--blush)}
+.row{display:flex;gap:8px}
+.in{flex:1;min-height:48px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:16px Outfit,sans-serif;background:var(--bg);color:var(--ink)}
+.in:focus{border-color:var(--rasp);outline:none;box-shadow:0 0 0 3px var(--blush)}
+.go{min-width:48px;min-height:48px;border-radius:14px;border:0;background:var(--rasp);color:var(--on-rasp);font:600 15px Outfit,sans-serif;padding:0 16px;cursor:pointer}
+.err{color:var(--rasp);font-size:14px;margin:0;font-weight:500}
+.back{justify-self:start;background:none;border:0;color:var(--soft);font:500 14px Outfit,sans-serif;text-decoration:underline;cursor:pointer;min-height:36px;padding:0 2px}
+.sum{display:grid;gap:10px}
+.sum label{display:grid;gap:4px;font-size:13.5px;font-weight:500;color:var(--soft)}
+.sum .in{min-height:44px}.sum textarea.in{padding:10px 14px;min-height:72px;resize:vertical}
+.note{background:var(--lav-s);border-radius:14px;padding:10px 14px;font-size:14.5px;margin:0}
+.wa{background:#25a85a;border-color:#25a85a;color:#fff;width:100%}
+.fine{font-size:13px;color:var(--soft);margin:0;text-align:center}
+@media(max-width:600px){.bot{inset:0;width:100%;height:100dvh;border-radius:0;right:0;bottom:0}}
+</style>
+<div class="bot" id="bot" role="dialog" aria-modal="true" aria-labelledby="botT" hidden>
+  <div class="bot-h">
+    <img src="img/logo-marca-160.webp" alt="" width="160" height="123">
+    <div><b id="botT">Asistente de cotización</b><small>Te confirmamos precio por WhatsApp</small></div>
+    <button class="round" type="button" id="botRe" aria-label="Empezar de nuevo" title="Empezar de nuevo">↺</button>
+    <button class="round" type="button" id="botX" aria-label="Cerrar asistente">×</button>
+  </div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="dock" id="dock"></div>
+</div>
+
+<script>
+{
+const WA='525584490535';
+const imgs=n=>{const big={'tartas-fruta':1440,'mesa-seis-pasteles':1440,'galletas-gatito-sofia':1440,'galletas-nube-recuerdo':1440,'galletas-caritas':941}[n]||1086;
+ return {src:`img/${n}-960.webp`,set:`img/${n}-480.webp 480w, img/${n}-960.webp 960w, img/${n}-${big}.webp ${big}w`,big:`img/${n}-${big}.webp`}};
+const CATS=[['todo','Todo'],['pers','Pasteles personalizados'],['tartas','Tartas'],['galletas','Galletas decoradas'],['cupcakes','Cupcakes'],['minis','Minipasteles'],['pan','Pan']];
+const CN=Object.fromEntries(CATS);
+const P=[
+['pastel-princesa',1086,1448,['pers'],'Pastel de princesa con corona','Fondant rosa, corona modelada y flores de azúcar.','cumple'],
+['pastel-arturo-8',1086,1448,['pers'],'Pastel de dos pisos con nombre y número','Letras de colores, estrellas y número hechos a mano.','cumple'],
+['pastel-rosa-letras',1086,1448,['pers'],'Pastel rosa con mensaje en betún','Letra manuscrita y bordes rizados en dos tonos de rosa.','cumple'],
+['pastel-rosa-rosetones',1086,1448,['pers'],'Pastel con rosetones rosas','Borde de betún en tres tonos con perlas doradas.',''],
+['pastel-hielera',1086,1448,['pers'],'Pastel temático de hielera','Diseño de cubeta con hielos y rodajas de limón.','cumple'],
+['pastel-primera-comunion',1086,1448,['pers'],'Pastel de primera comunión','Cruz de betún, rosas azules, uvas y nombre.','comunion'],
+['mesa-seis-pasteles',1448,1086,['pers'],'Seis pasteles en pedestales','Betún blanco con rosas azules y nombre del festejado.','mesa'],
+['pastel-frutas-minis',1086,1448,['pers','minis'],'Pastel de frutas con chocolate blanco','Fresas, uvas y zarzamora sobre abanicos de chocolate.','mesa'],
+['pastel-chocolate-frutas',1086,1448,['pers'],'Pastel con rizos de chocolate y fruta','Betún blanco, chorreado dorado y fruta fresca.',''],
+['pastel-capuchino',1086,1448,['pers'],'Pastel de gotas espolvoreadas','Gotas de crema, chispas de chocolate y cereza.',''],
+['tartas-fruta',1448,1086,['tartas'],'Tartas rectangulares de fruta','Fruta en hileras o frutos rojos sobre crema.','mesa'],
+['galletas-gatito-sofia',1448,1086,['galletas'],'Galletas de gatito con nombre','Personalizadas con el nombre del festejado.','cumple'],
+['galletas-caritas',941,1672,['galletas'],'Galletas de caritas, cupcakes y arcoíris','Glaseado de colores con chispas.','cumple'],
+['galletas-abejas',1086,1448,['galletas'],'Galletas de abejas, conejo y nube','Set temático decorado a mano.','mesa'],
+['galletas-nube-recuerdo',1448,1086,['galletas'],'Galletas de nube para recuerdo','Empacadas una por una con moño.','mesa'],
+['cupcakes-flores',1086,1448,['cupcakes'],'Cupcakes con flores de azúcar','Betún blanco y capacillo calado.','mesa'],
+['minipasteles-chocolate',1086,1448,['minis'],'Minipasteles de chocolate con fresa','Betún de chocolate y una fresa entera.','mesa']
+].map(([id,w,h,c,n,d,o])=>({id,w,h,c,n,d,o}));
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* Portada */
+const hf=[...document.querySelectorAll('#heroFrame img')];
+document.querySelectorAll('.picks button').forEach(b=>b.addEventListener('click',()=>{
+  const i=+b.dataset.i,im=hf[i];
+  if(im.dataset.src){const s=imgs(im.dataset.src);im.srcset=s.set;im.sizes='(max-width: 820px) 92vw, 58vw';im.src=s.src;delete im.dataset.src}
+  hf.forEach((x,j)=>x.classList.toggle('on',j===i));
+  document.querySelectorAll('.picks button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+}));
+
+/* Catálogo */
+let cat='todo';
+$('#chips').innerHTML=CATS.map(([k,l])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${k==='todo'}">${l}</button>`).join('');
+$('#grid').innerHTML=P.map(p=>{const s=imgs(p.id);return `<article class="item" data-c="${p.c.join(' ')}">
+ <button class="ph tilt" type="button" data-prod="${p.id}" aria-label="Cotizar: ${esc(p.n)}"><img src="${s.src}" srcset="${s.set}" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 380px" width="${p.w}" height="${p.h}" alt="${esc(p.n)}" loading="lazy" decoding="async"><span aria-hidden="true">Cotizar este</span></button>
+ <h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>${p.c.map(c=>`<span class="tag">${CN[c]}</span>`).join(' ')}</article>`}).join('')+
+ `<article class="item" data-c="pan"><div class="pan"><img src="img/logo-marca-480.webp" width="480" height="370" alt="" loading="lazy"><h3>Pan</h3><p>¿Necesitas pan para tu evento, tu negocio o tu mesa? Dinos qué tipo buscas y cuántas piezas, y te enviamos la cotización.</p><button class="btn pri" type="button" data-pan>Cotizar pan</button></div></article>`;
+const items=[...document.querySelectorAll('.item')];
+const applyCat=()=>{let n=0;items.forEach(it=>{const ok=cat==='todo'||it.dataset.c.split(' ').includes(cat);it.hidden=!ok;if(ok&&it.dataset.c!=='pan')n++});
+  document.querySelectorAll('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));
+  $('#count').textContent=cat==='pan'?'El pan se cotiza sobre pedido.':`${n} ${n===1?'producto':'productos'}${cat==='todo'?' y pan sobre pedido':''}`};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){cat=b.dataset.c;applyCat()}});
+applyCat();
+
+/* Inclinación 3D */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.addEventListener('pointermove',e=>{if(RM.matches)return;const t=e.target.closest?.('.tilt');
+    document.querySelectorAll('.tilt.tilting').forEach(x=>{if(x!==t){x.classList.remove('tilting');x.style.transform=''}});
+    if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    t.classList.add('tilting');t.style.transform=`rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) translateZ(0)`});
+  document.addEventListener('pointerleave',()=>document.querySelectorAll('.tilting').forEach(x=>{x.classList.remove('tilting');x.style.transform=''}));
+}
+
+/* Galería */
+const G=[['cumple','Cumpleaños'],['comunion','Primera comunión'],['mesa','Mesas de postres']];
+let gk='cumple',gl=[];
+$('#tabs').innerHTML=G.map(([k,l])=>`<button class="chip" type="button" data-g="${k}" aria-pressed="${k===gk}">${l}</button>`).join('');
+const drawG=()=>{gl=P.filter(p=>p.o===gk);
+  $('#strip').innerHTML=gl.map((p,i)=>{const s=imgs(p.id);return `<button type="button" data-i="${i}" style="aspect-ratio:${p.w}/${p.h}" aria-label="Ver en grande: ${esc(p.n)}"><img src="${s.src}" srcset="${s.set}" sizes="(max-width: 600px) 84vw, 520px" width="${p.w}" height="${p.h}" alt="${esc(p.n)}" loading="lazy" decoding="async"></button>`}).join('');
+  $('#strip').scrollLeft=0;document.querySelectorAll('#tabs .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===gk))};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){gk=b.dataset.g;drawG()}});
+const gStep=d=>{const s=$('#strip');s.scrollBy({left:d*s.clientWidth*.8,behavior:RM.matches?'auto':'smooth'})};
+$('#gPrev').onclick=()=>gStep(-1);$('#gNext').onclick=()=>gStep(1);
+$('#strip').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();gStep(1)}if(e.key==='ArrowLeft'){e.preventDefault();gStep(-1)}});
+$('#strip').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(+b.dataset.i,b)});
+drawG();
+
+/* Visor */
+const lb=$('#lb'),li=$('#lbImg');let lbi=0,lbFrom=null;
+const showLb=()=>{const p=gl[lbi],s=imgs(p.id);li.style.opacity=0;
+  const n=new Image();n.onload=n.onerror=()=>{li.src=s.big;li.alt=p.n;li.style.opacity=1};n.src=s.big;
+  $('#lbCap').textContent=p.n;$('#lbN').textContent=`${lbi+1} de ${gl.length}`;
+  $('#lbP').hidden=$('#lbNx').hidden=gl.length<2};
+function openLb(i,from){lbi=i;lbFrom=from;lb.hidden=false;lb.classList.add('open');document.body.style.overflow='hidden';showLb();$('#lbX').focus();fab()}
+const closeLb=()=>{lb.classList.remove('open');lb.hidden=true;document.body.style.overflow='';lbFrom?.focus();fab()};
+const mv=d=>{lbi=(lbi+d+gl.length)%gl.length;showLb()};
+$('#lbX').onclick=closeLb;$('#lbP').onclick=()=>mv(-1);$('#lbNx').onclick=()=>mv(1);
+$('#lbQ').onclick=()=>{const id=gl[lbi].id;closeLb();openBot(id)};
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')closeLb()});
+let sx=null;li.addEventListener('pointerdown',e=>sx=e.clientX);li.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)mv(e.clientX<sx?1:-1);sx=null});
+
+/* Asistente */
+const bot=$('#bot'),log=$('#log'),dock=$('#dock');
+const STEPS={
+ pastel:[['fecha','¿Para qué fecha es tu evento?','date'],['personas','¿Para cuántas personas aproximadamente?','num',1],['sabor','¿Qué sabor prefieres?','text',1,'Ej. chocolate, vainilla, tres leches'],['tema','¿Qué temática o decoración tienes en mente?','text',1,'Ej. colores, personaje, nombre, número'],['nombre','¿A nombre de quién hacemos la solicitud?','text',0,'Tu nombre']],
+ pan:[['tipo','¿Qué tipo de pan buscas?','text',1,'Ej. pan dulce, bolillo, pan de caja'],['cantidad','¿Qué cantidad aproximada necesitas?','text',1,'Ej. 50 piezas'],['fecha','¿Para qué fecha lo necesitas?','date'],['nombre','¿A nombre de quién hacemos la solicitud?','text',0,'Tu nombre']]};
+const LBL={fecha:'Fecha',personas:'Número de personas',sabor:'Sabor preferido',tema:'Temática o decoración',nombre:'Nombre',tipo:'Tipo de pan',cantidad:'Cantidad aproximada',producto:'Producto de referencia',notas:'Comentarios'};
+const NS='Aún no lo sé';
+let S;const reset=prod=>{S={tipo:null,prod:prod||null,a:{},i:0,notas:''};if(prod)S.tipo=prod==='pan'?'pan':'pastel'};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const fdate=v=>{if(!v||v===NS)return v||'';const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+const show=(k,v)=>k==='fecha'?fdate(v):v;
+const bubble=(cls,txt)=>{const d=document.createElement('div');d.className='msg '+cls;d.textContent=txt;log.append(d);return d};
+function render(){
+  log.innerHTML='';dock.innerHTML='';
+  bubble('b','¡Hola! Te ayudo a armar tu solicitud en pocos pasos.');
+  if(S.prod&&S.prod!=='pan'){const p=byId[S.prod],d=bubble('b ref','');d.innerHTML=`<img src="img/${p.id}-480.webp" alt="" width="56"><span></span>`;d.querySelector('span').textContent=`Empezamos con este producto: ${p.n}.`}
+  bubble('b','¿Qué te gustaría cotizar?');
+  if(!S.tipo){dock.innerHTML='<div class="opts"><button class="opt big" type="button" data-t="pastel">Pastel</button><button class="opt big" type="button" data-t="pan">Pan</button></div>';
+    dock.onclick=e=>{const b=e.target.closest('[data-t]');if(b){S.tipo=b.dataset.t;if(S.tipo==='pan'&&S.prod!=='pan')S.prod=null;S.i=0;render()}};focusDock();return}
+  bubble('u',S.tipo==='pan'?'Pan':'Pastel');
+  const st=STEPS[S.tipo];
+  for(let j=0;j<S.i;j++){bubble('b',st[j][1]);bubble('u',show(st[j][0],S.a[st[j][0]]))}
+  if(S.i>=st.length){summary();return}
+  const [k,q,type,skip,ph]=st[S.i];bubble('b',q);
+  const v=S.a[k]&&S.a[k]!==NS?S.a[k]:'';
+  dock.innerHTML=`<form class="row" novalidate><label class="vh" for="ans">${esc(q)}</label>
+   <input class="in" id="ans" ${type==='date'?`type="date" min="${today()}"`:type==='num'?'type="number" inputmode="numeric" min="1" step="1"':'type="text" autocomplete="'+(k==='nombre'?'name':'off')+'" maxlength="140"'} placeholder="${esc(ph||'')}" value="${esc(v)}">
+   <button class="go" type="submit">Siguiente</button></form><p class="err" id="err" role="alert"></p>
+   <div class="opts">${skip?`<button class="opt" type="button" data-skip>${NS}</button>`:''}</div>
+   <button class="back" type="button" data-back>← Atrás</button>`;
+  dock.onclick=e=>{if(e.target.closest('[data-skip]')){S.a[k]=NS;S.i++;render()}if(e.target.closest('[data-back]'))back()};
+  dock.querySelector('form').onsubmit=e=>{e.preventDefault();const val=$('#ans').value.trim(),er=$('#err');
+    if(!val){er.textContent=type==='date'?'Elige una fecha para continuar.':skip?'Escribe tu respuesta o elige “Aún no lo sé”.':'Escribe tu nombre para continuar.';return}
+    if(type==='date'&&val<today()){er.textContent='Esa fecha ya pasó. Elige una fecha a partir de hoy.';return}
+    if(type==='num'&&!(+val>=1)){er.textContent='Escribe un número de personas mayor a cero.';return}
+    S.a[k]=val;S.i++;render()};
+  focusDock();
+}
+function back(){if(S.i>0)S.i--;else{S.tipo=null}render()}
+function msg(){const st=STEPS[S.tipo],L=[`Hola, Sueños de Horno. Me gustaría cotizar ${S.tipo==='pan'?'pan':'un pastel'}.`,''];
+  if(S.prod&&S.prod!=='pan')L.push(`${LBL.producto}: ${byId[S.prod].n} (visto en su página)`);
+  st.forEach(([k])=>L.push(`${k==='fecha'?(S.tipo==='pan'?'Fecha requerida':'Fecha del evento'):LBL[k]}: ${show(k,S.a[k])||NS}`));
+  if(S.notas.trim())L.push(`${LBL.notas}: ${S.notas.trim()}`);
+  L.push('','Quedo atento(a) a precio y disponibilidad. ¡Gracias!');return L.join('\n')}
+function summary(){
+  bubble('b','¡Listo! Revisa tu solicitud. Puedes corregir cualquier dato aquí mismo antes de enviarla.');
+  const st=STEPS[S.tipo],box=document.createElement('form');box.className='sum';box.noValidate=true;
+  box.innerHTML=(S.prod&&S.prod!=='pan'?`<p class="note">${esc(LBL.producto)}: <strong>${esc(byId[S.prod].n)}</strong></p>`:'')+
+   st.map(([k,,type])=>`<label>${LBL[k]}<input class="in" data-k="${k}" ${type==='date'?`type="date" min="${today()}"`:'type="text" maxlength="140"'} value="${esc(type==='date'?S.a[k]:S.a[k]||'')}"></label>`).join('')+
+   `<label>${LBL.notas} (opcional)<textarea class="in" data-k="notas" maxlength="400" placeholder="Algo más que debamos saber"></textarea></label>`+
+   `<p class="note">¿Tienes una imagen de referencia? Adjúntala en el chat de WhatsApp después de enviar el mensaje.</p>`;
+  log.append(box);box.querySelector('textarea').value=S.notas;
+  dock.innerHTML=`<p class="err" id="err" role="alert"></p><a class="btn wa" id="send" target="_blank" rel="noopener">Enviar solicitud por WhatsApp</a>
+   <p class="fine">Se abrirá WhatsApp con tu mensaje listo para enviar al 55 8449 0535. Sueños de Horno te confirma precio y disponibilidad.</p><button class="back" type="button" data-back>← Atrás</button>`;
+  const send=$('#send'),upd=()=>{send.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg())}`};
+  box.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;if(k==='notas')S.notas=e.target.value;else S.a[k]=e.target.value.trim()||(k==='nombre'||k==='fecha'?'':NS);upd()});
+  send.addEventListener('click',e=>{const er=$('#err');
+    if(!S.a.nombre){e.preventDefault();er.textContent='Escribe tu nombre en el resumen para enviar la solicitud.';return}
+    if(!S.a.fecha||S.a.fecha<today()){e.preventDefault();er.textContent='Revisa la fecha: debe ser hoy o una fecha futura.';return}
+    er.textContent='';upd()});
+  dock.onclick=e=>{if(e.target.closest('[data-back]'))back()};
+  upd();log.scrollTop=log.scrollHeight;
+}
+const focusDock=()=>{log.scrollTop=log.scrollHeight;const f=dock.querySelector('input,button');if(f&&bot.classList.contains('open'))f.focus({preventScroll:true})};
+let opener=null;
+function openBot(prod,from){opener=from||document.activeElement;reset(prod);bot.hidden=false;bot.classList.add('open');
+  if(matchMedia('(max-width:600px)').matches)document.body.style.overflow='hidden';render();fab()}
+const closeBot=()=>{bot.classList.remove('open');bot.hidden=true;document.body.style.overflow='';opener?.focus?.();fab()};
+$('#botX').onclick=closeBot;$('#botRe').onclick=()=>{reset(null);render()};
+document.addEventListener('click',e=>{const q=e.target.closest('[data-quote]'),p=e.target.closest('[data-prod]'),pn=e.target.closest('[data-pan]');
+  if(q)openBot(null,q);else if(p)openBot(p.dataset.prod,p);else if(pn)openBot('pan',pn)});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(lb.classList.contains('open'))closeLb();else if(bot.classList.contains('open'))closeBot()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)});
+const trap=(el,e)=>{if(e.key!=='Tab')return;const f=[...el.querySelectorAll('button:not([hidden]),a[href],input,textarea')].filter(x=>x.offsetParent);if(!f.length)return;
+  if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}};
+bot.addEventListener('keydown',e=>trap(bot,e));lb.addEventListener('keydown',e=>trap(lb,e));
+
+/* Botón flotante: se oculta con el asistente, el visor o la sección de contacto en pantalla */
+let nearContact=false;
+function fab(){$('#fab').classList.toggle('off',nearContact||bot.classList.contains('open')||lb.classList.contains('open'))}
+const fo=new IntersectionObserver(es=>{nearContact=es.some(x=>x.isIntersecting);fab()});
+fo.observe($('#contacto'));fo.observe($('.foot'));
+
+/* Copiar correo */
+$('#copyMail').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('Panaderiacoronas@gmail.com');b.textContent='Copiado'}catch{b.textContent='Selecciónalo arriba'}setTimeout(()=>b.textContent='Copiar',2200)};
+
+/* Aparición discreta al hacer scroll en celular */
+if(matchMedia('(max-width:820px)').matches&&!RM.matches&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('rv-on');
+  document.querySelectorAll('.item,.strip,.contact .rv,.head').forEach(x=>x.classList.add('rv'));
+  const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('shown');ro.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(x=>ro.observe(x));
+}
+}
+</script>
+</body>
+</html>
