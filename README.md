@@ -61,3 +61,10 @@ Cuando tengas el dominio definitivo, agrega en `<head>` de `index.html` una imag
 ```html
 <meta property="og:image" content="https://TU-DOMINIO/img/tartas-fruta-1440.webp">
 ```
+
+## SEO
+
+- Dominio oficial: `https://www.sueñosdehorno.com` (en Punycode `https://www.xn--sueosdehorno-chb.com`). Las direcciones técnicas usan la forma Punycode porque es la que leen los buscadores.
+- `vercel.json` redirige de forma permanente (308) la versión sin `www` y `suenos-de-horno.vercel.app` al dominio oficial, y marca como `noindex` las vistas previas `*.vercel.app`.
+- `sitemap.xml` y `robots.txt` están en la raíz. Si agregas páginas nuevas, súmalas al sitemap y actualiza `<lastmod>`.
+- Datos estructurados (Schema.org `Bakery` y `WebSite`), canonical y Open Graph están en el `<head>` de `index.html`. Cuando tengas dirección y horario confirmados, agrégalos al bloque `Bakery` como `address` y `openingHoursSpecification`.

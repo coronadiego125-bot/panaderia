@@ -1,3 +1,8 @@
+# Panadería Sueños de Horno
 User-agent: *
+Allow: /
+Allow: /api/catalogo
 Disallow: /admin
 Disallow: /api/
+
+Sitemap: https://www.xn--sueosdehorno-chb.com/sitemap.xml
